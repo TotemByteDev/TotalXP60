@@ -1,0 +1,8 @@
+## Interface: 11508, 11509, 16001
+## Title: TotalXP60
+## Notes: Displays cumulative XP progress toward level 60 (4,084,700).
+## Author: TotalXP60
+## Version: 1.0.0
+## SavedVariables: TotalXP60DB
+
+TotalXP60.lua
