@@ -1,0 +1,51 @@
+# TotalXP60
+
+Track XP, estimated kills, and quests to level 60 or your next level, with progress
+and remaining views for WoW Forever and Classic Era. Use `/txp` for commands.
+
+## Releases
+
+Pushing a version tag matching `v*` runs `.github/workflows/release.yml`.
+BigWigs Packager builds the addon ZIP, uploads it to CurseForge project **1832340**,
+and creates a GitHub release with the ZIP attached and an automatic changelog.
+Ordinary branch pushes and pull requests do not publish anything.
+
+The workflow uses the existing `CF_API_TOKEN` repository secret and GitHub's
+automatic `GITHUB_TOKEN` with `contents: write` permission.
+
+When ready to publish, commit and push the intended changes to `main`, then create
+and push **one annotated tag**. For example:
+
+```sh
+git switch main
+git pull --ff-only origin main
+git tag -a v1.2.0 -m "Release v1.2.0"
+git push origin v1.2.0
+```
+
+Choose the tag for the intended release channel:
+
+| Example tag | CurseForge channel | GitHub release |
+| --- | --- | --- |
+| `v1.2.0` | Release | Stable release |
+| `v1.2.0-beta.1` | Beta | Prerelease |
+| `v1.2.0-alpha.1` | Alpha | Prerelease |
+
+Packager detects `alpha` or `beta` in the tag automatically. Use a new version tag
+for each upload. Keep `@project-version@` in the source TOC; packaging replaces it
+with the tagged version. Check the **Package and release** workflow in GitHub
+Actions after pushing a tag.
+
+### WoW Forever compatibility
+
+The source TOC retains `11508, 11509, 16001`. Publishing explicitly targets
+**WoW Forever** using `-g forever`, which BigWigs Packager v2.7.0 supports. It selects
+interface **16001** (game version **1.60.1**) for the packaged TOC and upload.
+This workflow does not publish Classic Era builds.
+
+The package directory is `TotalXP60`. Repository dotfiles/directories are excluded
+automatically; `.pkgmeta` also excludes this README and the CurseForge project image.
+
+References: [Packager documentation](https://github.com/BigWigsMods/packager/tree/v2.7.0),
+[GitHub Actions workflow](https://github.com/BigWigsMods/packager/wiki/GitHub-Actions-workflow),
+and [PackageMeta format](https://github.com/BigWigsMods/packager/wiki/Preparing-the-PackageMeta-File).

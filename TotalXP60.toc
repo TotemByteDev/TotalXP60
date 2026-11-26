@@ -2,7 +2,8 @@
 ## Title: TotalXP60
 ## Notes: Displays cumulative XP progress toward level 60 (4,084,700) and estimated equivalent kills.
 ## Author: TotalXP60
-## Version: 1.1.0
+## Version: @project-version@
+## X-Curse-Project-ID: 1832340
 ## SavedVariables: TotalXP60DB
 
 Data.lua
