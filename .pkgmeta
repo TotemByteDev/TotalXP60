@@ -3,4 +3,4 @@ package-as: TotalXP60
 # Dotfiles and dot-directories (including .env and .github) are ignored automatically.
 ignore:
   - README.md
-  - TotalXP60-project-icon.png
+  - assets

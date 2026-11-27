@@ -44,7 +44,10 @@ interface **16001** (game version **1.60.1**) for the packaged TOC and upload.
 This workflow does not publish Classic Era builds.
 
 The package directory is `TotalXP60`. Repository dotfiles/directories are excluded
-automatically; `.pkgmeta` also excludes this README and the CurseForge project image.
+automatically; `.pkgmeta` also excludes this README and the `assets/` directory.
+The original CurseForge project image is in `assets/project-icon.png` and is uploaded
+separately through CurseForge project settings. The packaged `Media/Icon.tga` is a
+128 × 128 texture used for the in-game AddOns-list icon.
 
 References: [Packager documentation](https://github.com/BigWigsMods/packager/tree/v2.7.0),
 [GitHub Actions workflow](https://github.com/BigWigsMods/packager/wiki/GitHub-Actions-workflow),
