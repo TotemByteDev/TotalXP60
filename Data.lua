@@ -5,7 +5,6 @@ local Data = {
     MOB_XP_PER_LEVEL = 5,
     MOB_XP_BASE = 45,
     FOREVER_SCALING = 0.89,
-    CLASSIC_SCALING = 1.0,
     QUEST_MULTIPLIER_BASE = 8,
     QUEST_MULTIPLIER_PER_LEVEL = 0.19,
     CUMULATIVE_XP = {
@@ -19,13 +18,13 @@ local Data = {
 }
 Data.MAX_XP = Data.CUMULATIVE_XP[Data.MAX_LEVEL]
 
-local function BuildKillTable(scale)
+local function BuildKillTable()
     local result = {
         MOB_XP = {},
         CUMULATIVE_KILLS = { 0 },
     }
     for level = 1, Data.MAX_LEVEL - 1 do
-        local mobXP = math.floor((Data.MOB_XP_PER_LEVEL * level + Data.MOB_XP_BASE) * scale + 0.5)
+        local mobXP = math.floor((Data.MOB_XP_PER_LEVEL * level + Data.MOB_XP_BASE) * Data.FOREVER_SCALING + 0.5)
         local levelXP = Data.CUMULATIVE_XP[level + 1] - Data.CUMULATIVE_XP[level]
         result.MOB_XP[level] = mobXP
         -- Keep fractional kills throughout the sum; round only for display.
@@ -35,11 +34,9 @@ local function BuildKillTable(scale)
     return result
 end
 
--- Precompute both modes once, so changing scaling needs no table rebuild.
-Data.FOREVER_KILLS = BuildKillTable(Data.FOREVER_SCALING)
-Data.CLASSIC_KILLS = BuildKillTable(Data.CLASSIC_SCALING)
+Data.FOREVER_KILLS = BuildKillTable()
 
--- Quest XP uses its own curve, independent of the selected mob XP scaling.
+-- Quest XP uses its own curve, independent of Forever's mob XP scaling.
 Data.AVG_QUEST_XP = {}
 Data.CUMULATIVE_QUESTS = { 0 }
 for level = 1, Data.MAX_LEVEL - 1 do

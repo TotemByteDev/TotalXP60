@@ -1,4 +1,4 @@
-## Interface: 11508, 11509, 16001
+## Interface: 16001
 ## Title: TotalXP60
 ## IconTexture: Interface\AddOns\TotalXP60\Media\Icon
 ## Notes: Displays cumulative XP progress toward level 60 (4,084,700) and estimated equivalent kills.

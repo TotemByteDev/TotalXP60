@@ -12,8 +12,8 @@ function Core.GetTotalXP(level, xp)
     return math.min(Data.MAX_XP, (Data.CUMULATIVE_XP[level] or 0) + math.max(0, xp))
 end
 
-function Core.GetEquivalentKills(level, xp, useForeverScaling)
-    local kills = useForeverScaling and Data.FOREVER_KILLS or Data.CLASSIC_KILLS
+function Core.GetEquivalentKills(level, xp)
+    local kills = Data.FOREVER_KILLS
     local total = math.floor(kills.TOTAL_KILLS + 0.5)
     if level >= Data.MAX_LEVEL then
         return total, total
@@ -48,15 +48,15 @@ local function GetLevelEquivalents(currentXP, maxXP, remainingXP, averageXP)
         math.max(0, math.ceil(remainingXP / averageXP))
 end
 
-function Core.GetStats(level, xp, useForeverScaling, xpMax)
+function Core.GetStats(level, xp, xpMax)
     local currentXP = Core.GetTotalXP(level, xp)
-    local currentKills, totalKills = Core.GetEquivalentKills(level, xp, useForeverScaling)
+    local currentKills, totalKills = Core.GetEquivalentKills(level, xp)
     local currentQuests, totalQuests = Core.GetEquivalentQuests(level, xp)
     -- The caller supplies UnitXPMax so this helper remains independent of WoW APIs.
     local levelCurrentXP = math.max(0, xp)
     local levelMaxXP = math.max(0, xpMax or 0)
     local levelRemainingXP = math.max(0, levelMaxXP - levelCurrentXP)
-    local kills = useForeverScaling and Data.FOREVER_KILLS or Data.CLASSIC_KILLS
+    local kills = Data.FOREVER_KILLS
     local levelCurrentKills, levelTotalKills, levelRemainingKills = GetLevelEquivalents(
         levelCurrentXP, levelMaxXP, levelRemainingXP, kills.MOB_XP[level])
     local levelCurrentQuests, levelTotalQuests, levelRemainingQuests = GetLevelEquivalents(

@@ -1,7 +1,12 @@
 # TotalXP60
 
 Track XP, estimated kills, and quests to level 60 or your next level, with progress
-and remaining views for WoW Forever and Classic Era. Use `/txp` for commands.
+and remaining views for WoW Forever. Use `/txp` for commands.
+
+Mob XP estimates use the fixed Forever multiplier of 0.89. Quest estimates use a
+separate average-reward curve. The former `/txp scaling` toggle has been removed;
+existing saved settings automatically use Forever estimates while retaining other
+preferences and frame position.
 
 ## Releases
 
@@ -38,10 +43,9 @@ Actions after pushing a tag.
 
 ### WoW Forever compatibility
 
-The source TOC retains `11508, 11509, 16001`. Publishing explicitly targets
+The addon supports WoW Forever only, with TOC interface `16001`. Publishing explicitly targets
 **WoW Forever** using `-g forever`, which BigWigs Packager v2.7.0 supports. It selects
 interface **16001** (game version **1.60.1**) for the packaged TOC and upload.
-This workflow does not publish Classic Era builds.
 
 The package directory is `TotalXP60`. Repository dotfiles/directories are excluded
 automatically; `.pkgmeta` also excludes this README and the `assets/` directory.

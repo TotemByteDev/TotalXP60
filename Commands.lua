@@ -7,7 +7,6 @@ local defaults = {
     currentLevelOnly = false,
     showKills = true,
     showQuests = true,
-    useForeverScaling = true,
 }
 
 function ns.InitializeDatabase()
@@ -20,6 +19,8 @@ function ns.InitializeDatabase()
             TotalXP60DB[key] = value
         end
     end
+    -- Remove the retired mode setting from existing saved data.
+    TotalXP60DB.useForeverScaling = nil
     ns.db = TotalXP60DB
 end
 
@@ -100,11 +101,7 @@ SlashCmdList["TOTALXP60"] = function(message)
         db.showQuests = not db.showQuests
         ns.UI.UpdateText()
         Message(db.showQuests and "Estimated equivalent quests shown." or "Estimated equivalent quests hidden.")
-    elseif command == "scaling" then
-        db.useForeverScaling = not db.useForeverScaling
-        ns.UI.UpdateText()
-        Message(db.useForeverScaling and "Mob XP scaling: WoW Forever (0.89x)." or "Mob XP scaling: Classic (1.0x).")
     else
-        Message("/txp or /totalxp: info, reset, lock, unlock, percent, kills, quests, scaling, remaining (rem), level (lvl). When unlocked: hover for details, left-drag to move, right-click to toggle remaining, Shift+right-click to toggle level scope.")
+        Message("/txp or /totalxp: info, reset, lock, unlock, percent, kills, quests, remaining (rem), level (lvl). When unlocked: hover for details, left-drag to move, right-click to toggle remaining, Shift+right-click to toggle level scope.")
     end
 end

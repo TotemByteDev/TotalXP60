@@ -35,12 +35,12 @@ function UI.GetInfo()
         return
     end
     local level = UnitLevel("player")
-    local kills = db.useForeverScaling and ns.Data.FOREVER_KILLS or ns.Data.CLASSIC_KILLS
+    local kills = ns.Data.FOREVER_KILLS
     local info = {
         level = level,
         scope = db.currentLevelOnly and "Current Level" or "Levels 1-60",
         mode = db.showRemaining and "Remaining" or "Progress",
-        scaling = db.useForeverScaling and "Forever (0.89x)" or "Classic (1.0x)",
+        scaling = "Forever (" .. ns.Data.FOREVER_SCALING .. "x, fixed)",
         equivalents = "Kills and quests are separate XP equivalents, not actual completed counts. Each estimates the same XP through that activity alone.",
         questModel = "Quest XP uses a configured average curve, not measured rewards. Mob scaling affects kills only.",
         caveat = "Actual rewards vary with mob/quest level, rested XP, groups, elites, and bonuses.",
@@ -112,7 +112,7 @@ function UI.UpdateText()
     end
 
     local level, xp = UnitLevel("player"), UnitXP("player")
-    local stats = Core.GetStats(level, xp, db.useForeverScaling, UnitXPMax("player"))
+    local stats = Core.GetStats(level, xp, UnitXPMax("player"))
     local currentXP, totalXP, remainingXP = stats.currentXP, stats.totalXP, stats.remainingXP
     local currentKills, totalKills, remainingKills = stats.currentKills, stats.totalKills, stats.remainingKills
     local currentQuests, totalQuests, remainingQuests = stats.currentQuests, stats.totalQuests, stats.remainingQuests
