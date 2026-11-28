@@ -19,11 +19,14 @@ saved settings retain other preferences and frame position.
 
 Pushing a version tag matching `v*` runs `.github/workflows/release.yml`.
 BigWigs Packager builds the addon ZIP, uploads it to CurseForge project **1832340**,
-and creates a GitHub release with the ZIP attached and an automatic changelog.
+and creates a GitHub release with the ZIP attached and notes from `CHANGELOG.md`.
 Ordinary branch pushes and pull requests do not publish anything.
 
 The workflow uses the existing `CF_API_TOKEN` repository secret and GitHub's
 automatic `GITHUB_TOKEN` with `contents: write` permission.
+
+Before each release, update `CHANGELOG.md` with only that version's player-facing
+notes. Previous notes remain in Git history and published releases.
 
 When ready to publish, commit and push the intended changes to `main`, then create
 and push **one annotated tag**. For example:

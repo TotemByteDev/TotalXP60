@@ -1,5 +1,9 @@
 package-as: TotalXP60
 
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
 # Dotfiles and dot-directories (including .env and .github) are ignored automatically.
 ignore:
   - README.md
