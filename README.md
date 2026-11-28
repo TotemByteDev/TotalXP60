@@ -3,10 +3,17 @@
 Track XP, estimated kills, and quests to level 60 or your next level, with progress
 and remaining views for WoW Forever. Use `/txp` for commands.
 
-Mob XP estimates use the fixed Forever multiplier of 0.89. Quest estimates use a
-separate average-reward curve. The former `/txp scaling` toggle has been removed;
-existing saved settings automatically use Forever estimates while retaining other
-preferences and frame position.
+Level XP requirements and normal, equal-level solo mob XP follow
+[Wowhead's Forever Experience Calculator](https://www.wowhead.com/forever/classicplus-experience-calculator-outro)
+(checked November 28, 2026). Cumulative totals are derived from the per-level
+requirements: level 59 to 60 requires **209,800 XP**, and level 1 to 60 requires
+**4,084,700 XP**. Current-level views use the game's live `UnitXPMax` requirement.
+
+Mob XP is `5 × level + 45`, with no additional multiplier: **340 XP** at level 59.
+This baseline excludes rested XP, group adjustments, elites, and other bonuses.
+Quest estimates use a separate configured average-reward curve, not sourced
+per-quest rewards. The former `/txp scaling` toggle has been removed; existing
+saved settings retain other preferences and frame position.
 
 ## Releases
 

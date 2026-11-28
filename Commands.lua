@@ -58,7 +58,7 @@ local function PrintInfo()
     else
         Message(info.status .. ".")
     end
-    Message("Mob scaling: " .. info.scaling .. ". " .. info.questModel)
+    Message("Mob XP model: " .. info.mobModel .. ". " .. info.questModel)
     Message(info.equivalents)
     if info.explanation then
         Message(info.explanation)

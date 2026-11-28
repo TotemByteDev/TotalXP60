@@ -40,9 +40,9 @@ function UI.GetInfo()
         level = level,
         scope = db.currentLevelOnly and "Current Level" or "Levels 1-60",
         mode = db.showRemaining and "Remaining" or "Progress",
-        scaling = "Forever (" .. ns.Data.FOREVER_SCALING .. "x, fixed)",
+        mobModel = ns.Data.MOB_XP_PER_LEVEL .. " x level + " .. ns.Data.MOB_XP_BASE .. " XP (solo, no bonuses)",
         equivalents = "Kills and quests are separate XP equivalents, not actual completed counts. Each estimates the same XP through that activity alone.",
-        questModel = "Quest XP uses a configured average curve, not measured rewards. Mob scaling affects kills only.",
+        questModel = "Quest XP uses a configured average curve, not measured rewards.",
         caveat = "Actual rewards vary with mob/quest level, rested XP, groups, elites, and bonuses.",
     }
     if level >= ns.Data.MAX_LEVEL then
@@ -87,7 +87,7 @@ local function ShowInfoTooltip()
         GameTooltip:AddDoubleLine("Normal, equal-level mob", info.mobXP, 1, 1, 1, 1, 1, 1)
         GameTooltip:AddDoubleLine("Average open-world quest", info.questXP, 1, 1, 1, 1, 1, 1)
     end
-    GameTooltip:AddDoubleLine("Mob scaling", info.scaling, 1, 1, 1, 1, 1, 1)
+    GameTooltip:AddDoubleLine("Mob XP model", info.mobModel, 1, 1, 1, 1, 1, 1)
     GameTooltip:AddLine(" ")
     GameTooltip:AddLine("How to read these counters", 1, 0.82, 0)
     GameTooltip:AddLine(info.equivalents, 1, 1, 1, true)
